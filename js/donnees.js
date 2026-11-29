@@ -1,14 +1,3 @@
-/* ============================================================
-   COULÉE, données partagées
-   SEULE source des records : les pages les écrivent aussi en dur dans le HTML
-   (pour qu'elles restent lisibles sans JavaScript), et ce fichier réécrit
-   toutes les cases marquées data-rec au chargement. Un record tombe :
-   on ne change que cette table.
-
-   Records du monde du 50 m, grand bassin, vérifiés le 16/09/2026
-   (World Aquatics, Wikipedia « List of world records in swimming »,
-   recoupés avec la presse pour les trois records de 2026).
-   ============================================================ */
 (function () {
   'use strict';
 
@@ -27,19 +16,10 @@
     }
   };
 
-  // MET du Compendium of Physical Activities, entraînement soutenu (vérifié le
-  // 16/09/2026 sur pacompendium.com) : 18270 papillon, 18260 brasse « training or
-  // competition », 18230 nage libre « fast, vigorous », 18250 dos « training or
-  // competition ». Les anciennes valeurs 5,3 et 4,8 étaient celles de la brasse
-  // et du dos « recreational », mélangées à des valeurs d'effort.
   var MET = { papillon: 13.8, brasse: 10.3, crawl: 9.8, dos: 9.5 };
 
   var NOMS = { papillon: 'Papillon', dos: 'Dos', brasse: 'Brasse', crawl: 'Nage libre' };
 
-  // Records du monde de NAGE LIBRE, grand bassin, 100 à 1500 m, vérifiés le
-  // 16/09/2026 (Wikipedia + presse pour Liebmann et Steenbergen, 2026).
-  // « nom » = nom de famille affiché dans le couloir ; en chinois il vient EN PREMIER
-  // (Pan Zhanle → Pan, Zhang Lin → Zhang), d'où un champ explicite plutôt qu'un découpage.
   var RECORDS_NL = {
     H: {
       100:  { t: 46.40,  qui: 'Pan Zhanle',         nom: 'Pan',         pays: 'Chine',      an: 2024 },
@@ -57,11 +37,6 @@
     }
   };
 
-  // Barème officiel « World Aquatics Point Scoring 2026 », grand bassin (valable
-  // du 01/01 au 31/12/2026). Temps de base = records au 31/12/2025, lus dans les
-  // PDF officiels : ils diffèrent donc des records actuels pour le 100 m dames
-  // et le 1500 m hommes, battus en 2026. Points = 1000 × (base / temps)³, arrondi
-  // à l'entier inférieur.
   var BASES_2026 = {
     H: { 50: 20.91, 100: 46.40, 200: 102.00, 400: 219.96, 800: 452.12, 1500: 870.67 },
     F: { 50: 23.61, 100: 51.71, 200: 112.23, 400: 234.18, 800: 484.12, 1500: 920.48 }
@@ -71,15 +46,11 @@
     if (!b || !(temps > 0)) return null;
     return Math.floor(1000 * Math.pow(b / temps, 3) + 1e-9);
   }
-  // Temps le plus lent qui vaut encore p points : c'est la valeur imprimée dans
-  // la table officielle (vérifié sur les lignes 300 à 1000).
   function tempsPour(sexe, dist, p) {
     var b = BASES_2026[sexe][dist];
     return Math.floor(b / Math.cbrt(p / 1000) * 100 + 1e-7) / 100;
   }
 
-  // La silhouette de la coulée, retournée pour nager vers la droite (couloirs de course).
-  // Générée depuis la pose de coulée de js/nageur.js : à régénérer, pas à retoucher à la main.
   var NAGEUR_SVG =
     '<svg viewBox="-230 -24 403 57" aria-hidden="true" focusable="false">' +
       '<g transform="scale(-1,1)">' +
@@ -91,7 +62,6 @@
     return n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   }
 
-  // 65 → « 1:05,00 » ; 866.79 → « 14:26,79 »
   function chrono(sec, dec) {
     if (dec === undefined) dec = 2;
     var f = Math.pow(10, dec);
@@ -107,10 +77,6 @@
     fr: fr, chrono: chrono, points: points, tempsPour: tempsPour
   };
 
-  /* data-rec="H.crawl"            → 20,88
-     data-rec="H.crawl" data-champ="v"   → 2,39 (m/s)
-     data-rec="H.crawl" data-champ="qui" → Cameron McEvoy
-     data-rec="H.crawl" data-champ="legende" → Australie, 2026 */
   var cases = document.querySelectorAll('[data-rec]');
   for (var i = 0; i < cases.length; i++) {
     var el = cases[i];

@@ -25,7 +25,6 @@
 
 <a class="skip" href="#contenu">Aller au contenu</a>
 
-<!-- barre fixe : apparaît une fois le plongeon joué et le hero quitté -->
 <header class="mini" id="mini">
   <a class="mark" href="index.html" aria-current="page">Coul<i>é</i>e</a>
   <nav aria-label="Pages du site">
@@ -36,14 +35,9 @@
   </nav>
 </header>
 
-<!-- ============================================================
-     LA SCÈNE, plongeon piloté par le scroll
-     (extraite telle quelle de la maquette validée)
-     ============================================================ -->
 <section class="scene" id="scene">
   <div class="stage" id="stage">
 
-    <!-- LE MONDE : c'est ce groupe que la caméra déplace -->
     <div class="world" id="world">
       <svg class="scene-svg" width="2700" height="1800" viewBox="-200 -400 2700 1800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
@@ -52,9 +46,6 @@
             <stop offset=".55" stop-color="#071A31"/>
             <stop offset="1" stop-color="#060E1A"/>
           </linearGradient>
-          <!-- corde de couloir : flotteurs alternés blanc / cyan.
-               y="527" cale le motif sur le haut du rail : sans ça, le rail
-               montre le bas d'une rangée et le haut de la suivante. -->
           <pattern id="floats" x="0" y="527" width="68" height="26" patternUnits="userSpaceOnUse">
             <ellipse cx="17" cy="13" rx="15" ry="11" fill="#EAF2FF"/>
             <ellipse cx="51" cy="13" rx="15" ry="11" fill="#22E0C8"/>
@@ -63,19 +54,14 @@
           </pattern>
         </defs>
 
-        <!-- eau : elle s'arrête au mur (x=1900), pas au bord du viewBox -->
         <rect x="-200" y="540" width="2100" height="860" fill="url(#depth)"/>
-        <!-- marquage de fond de bassin -->
         <rect x="-200" y="1120" width="2100" height="46" fill="#04101D" opacity=".85"/>
         <rect x="-200" y="1166" width="2100" height="3" fill="#22E0C8" opacity=".12"/>
-        <!-- surface -->
         <rect x="-200" y="536" width="2100" height="3" fill="#22E0C8" opacity=".55"/>
         <rect x="-200" y="539" width="2100" height="14" fill="#EAF2FF" opacity=".06"/>
 
-        <!-- corde de couloir, à la surface -->
         <rect x="-200" y="527" width="2100" height="26" fill="url(#floats)"/>
 
-        <!-- écume : 7 chevrons, seule l'opacité est animée -->
         <g id="splash" fill="none" stroke="#EAF2FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
           <path class="ch" d="M -18,0 L 0,-16 L 18,0" transform="translate(1070,478) scale(1.15)"/>
           <path class="ch" d="M -18,0 L 0,-16 L 18,0" transform="translate(1030,505) rotate(-12) scale(.9)"/>
@@ -86,15 +72,12 @@
           <path class="ch" d="M -18,0 L 0,-16 L 18,0" transform="translate(1192,508) rotate(26) scale(.55)"/>
         </g>
 
-        <!-- bord du bassin + mur : dessinés APRÈS l'eau, ils la bornent à droite -->
         <rect x="1900" y="480" width="600" height="920" fill="#0A1626"/>
         <rect x="1900" y="480" width="600" height="7" fill="#EAF2FF" opacity=".14"/>
         <rect x="1896" y="487" width="4" height="913" fill="#22E0C8" opacity=".28"/>
-        <!-- carrelage discret du mur, sous l'eau -->
         <rect x="1904" y="700" width="596" height="2" fill="#EAF2FF" opacity=".05"/>
         <rect x="1904" y="920" width="596" height="2" fill="#EAF2FF" opacity=".05"/>
 
-        <!-- plot de départ n°4 -->
         <g>
           <rect x="2000" y="330" width="86" height="150" fill="#12233A"/>
           <rect x="2000" y="330" width="3" height="150" fill="#22E0C8" opacity=".35"/>
@@ -106,14 +89,8 @@
       </svg>
     </div>
 
-    <!-- LE NAGEUR : piloté indépendamment de la caméra -->
     <div class="swimmer" id="swimmer">
       <svg width="440" height="220" viewBox="-220 -110 440 220" aria-hidden="true" focusable="false">
-        <!-- Le nageur est un squelette dessiné en formes effilées (js/nageur.js) : cuisse plus large que
-             mollet, épaule plus large que poignet, bras et jambes qui gardent leur longueur. Ce HTML contient la
-             pose accroupie sur le plot ; pendant le plongeon, le script ne change que l'attribut d des chemins,
-             en mélangeant trois poses (accroupi, extension, coulée) : un vrai mouvement, pas un fondu entre
-             silhouettes. Le nageur est tourné vers la GAUCHE : bras en x négatif, pieds en x positif. -->
         <g id="corps">
           <path id="n-jambe-f" d="M51 -12.9L-9.1 31.5A12.2 12.2 0 1 0 3.6 52.2L70.3 18.5A18.5 18.5 0 0 0 51 -12.9ZM-11.6 48.7L32.5 106.7A6.9 6.9 0 1 0 44 99.2L8.8 35.4A12.2 12.2 0 0 0 -11.6 48.7ZM-2.5 59.7A12.6 12.6 0 1 0 22.7 59.7A12.6 12.6 0 1 0 -2.5 59.7ZM41.1 94.3L7 108.3A3.8 3.8 0 1 0 9.2 115.5L45.2 107.4A6.9 6.9 0 0 0 41.1 94.3Z" fill="#9FB4D4" stroke="#04101D" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>
           <path id="n-maillot-f" d="M52 -14.2L27.8 3.7L45.1 31.8L72 18.2Z" fill="#17A99A"/>
@@ -132,7 +109,6 @@
       </svg>
     </div>
 
-    <!-- LE TEXTE, posé sur la ligne d'eau -->
     <div class="hero-copy" id="heroCopy">
       <div class="copy-rail">
         <h1 class="title reveal" style="--i:0">Coulée</h1>
@@ -160,9 +136,6 @@
 
 <main id="contenu">
 
-  <!-- ============================================================
-       CHIFFRES CLÉS
-       ============================================================ -->
   <section class="section" aria-label="Chiffres clés">
     <div class="figures">
       <div class="reveal" style="--i:0">
@@ -184,9 +157,6 @@
     </div>
   </section>
 
-  <!-- ============================================================
-       ANATOMIE D'UN 50 M
-       ============================================================ -->
   <section class="section" aria-labelledby="t-anatomie">
     <div class="section-head">
       <h2 id="t-anatomie" class="reveal" style="--i:1">Anatomie d'un 50 m</h2>
@@ -237,9 +207,6 @@
     </ol>
   </section>
 
-  <!-- ============================================================
-       LE BASSIN
-       ============================================================ -->
   <section class="section" aria-labelledby="t-bassin">
     <div class="section-head">
       <h2 id="t-bassin" class="reveal" style="--i:1">Le bassin olympique</h2>
@@ -317,9 +284,6 @@
     </div>
   </section>
 
-  <!-- ============================================================
-       POURQUOI NAGER
-       ============================================================ -->
   <section class="section" aria-labelledby="t-pourquoi">
     <div class="section-head">
       <h2 id="t-pourquoi" class="reveal" style="--i:1">Pourquoi nager</h2>
@@ -336,9 +300,6 @@
     </div>
   </section>
 
-  <!-- ============================================================
-       SOMMAIRE
-       ============================================================ -->
   <section class="section" aria-labelledby="t-sommaire">
     <div class="section-head">
       <h2 id="t-sommaire" class="reveal" style="--i:1">Dans le bassin</h2>

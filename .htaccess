@@ -1,12 +1,3 @@
-# Sécurité : en-têtes propres à ce projet, en complément du .htaccess racine du site.
-# Cette CSP REMPLACE celle de la racine pour ce dossier : elle en reprend donc les
-# directives (frame-ancestors, base-uri, object-src, form-action) et n'autorise que les
-# origines dont ce projet a besoin. Un script injecté ne peut ni se charger depuis un
-# autre site, ni envoyer des données ailleurs.
-# Le seul script inline autorisé est la ligne <script>document.documentElement.className = 'js force-motion';</script>
-# de chaque page, par son empreinte sha256 : si cette ligne change, recalculer l'empreinte
-# (la console du navigateur affiche la nouvelle valeur), sinon elle sera bloquée.
-# Ajouter une ressource externe (police, image, API) = ajouter son origine ci-dessous.
 <IfModule mod_headers.c>
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-8o8hE0W1op1tZHMsjd4lsHBToeAOqMpBjW0m0IhtTp8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
   Header always set Cross-Origin-Opener-Policy "same-origin"

@@ -1,7 +1,3 @@
-/* ============================================================
-   COULÉE, calculateur d'allure
-   Riegel : T2 = T1 × (D2 / D1)^1.06
-   ============================================================ */
 (function () {
   'use strict';
 
@@ -21,16 +17,14 @@
     splits: document.getElementById('splits')
   };
 
-  // « 1:45 », « 1:45.3 », « 1:45,30 », « 38.5 », « 38 » → secondes
   function lire(v) {
     var m = String(v).trim().replace(',', '.').match(/^(?:(\d{1,3}):)?(\d{1,2}(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)$/);
     if (!m) return NaN;
     var s = parseFloat(m[2]);
-    if (m[1] !== undefined && s >= 60) return NaN;   // « 1:75 » n'est pas un temps
+    if (m[1] !== undefined && s >= 60) return NaN;
     return (m[1] ? parseInt(m[1], 10) * 60 : 0) + s;
   }
 
-  // On arrondit AVANT de découper en minutes : sinon 59,996 s s'affiche « 0:60,00 ».
   function formater(sec, dec) {
     var f = Math.pow(10, dec);
     var total = Math.round(sec * f) / f;
@@ -46,8 +40,6 @@
     return n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   }
 
-  // Les outils sous le calculateur (toi contre le record, niveau, séance) suivent
-  // ce résultat : on l'annonce à chaque calcul plutôt que de leur faire relire le formulaire.
   function annoncer(detail) {
     var ev;
     try { ev = new CustomEvent('allure:maj', { detail: detail }); }
@@ -79,8 +71,6 @@
     out.longueurs.textContent = D2 / B;
     out.vitesse.textContent = fr(D2 / T2, 2) + ' m/s';
 
-    // un passage tous les 2 longueurs (50 m en bassin de 25, 100 m en bassin de 50),
-    // doublé tant qu'il y aurait plus de 16 cases
     var pas = Math.max(2 * B, 50);
     while (D2 / pas > 16) pas *= 2;
     out.splitLabel.textContent = 'Passages tous les ' + pas + ' m, à allure constante';
@@ -88,8 +78,6 @@
     for (var d = pas; d <= D2; d += pas) {
       html += '<div><span class="d">' + d + ' m</span><span class="t">' + formater(T2 * d / D2, 1) + '</span></div>';
     }
-    // Jamais vrai avec les distances actuelles du menu ; garde-fou si on en ajoute
-    // une qui n'est pas un multiple du pas (ex. 150 m) : on affiche quand même l'arrivée.
     if ((D2 / pas) % 1) {
       html += '<div><span class="d">' + D2 + ' m</span><span class="t">' + formater(T2, 1) + '</span></div>';
     }
@@ -97,8 +85,6 @@
     annoncer({ ok: true, T1: T1, D1: D1, T2: T2, D2: D2, B: B });
   }
 
-  // Formulaire à un seul champ texte et sans bouton : Entrée l'envoie (règle
-  // d'« envoi implicite » du HTML), ce qui rechargeait la page et effaçait la saisie.
   document.getElementById('paceForm').addEventListener('submit', function (e) {
     e.preventDefault();
     calculer();
