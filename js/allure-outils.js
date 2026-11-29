@@ -1,11 +1,3 @@
-/* ============================================================
-   COULÉE, outils sous le calculateur d'allure
-   1. Toi contre le record   2. Ton niveau (points World Aquatics)
-   3. Séance générée
-   Écoute l'événement « allure:maj » envoyé par js/allure.js ; ce fichier doit
-   donc être chargé AVANT allure.js (qui calcule une première fois au chargement).
-   Dépend de js/donnees.js (window.COULEE).
-   ============================================================ */
 (function () {
   'use strict';
 
@@ -13,20 +5,18 @@
   if (!D) return;
   var fr = D.fr, chrono = D.chrono;
 
-  var etat = null;   // dernier résultat du calculateur
+  var etat = null;
 
   function sexe() {
     var r = document.querySelector('input[name="sexe-rec"]:checked');
     return r ? r.value : 'H';
   }
   function plafond5(s) { return Math.ceil(s / 5) * 5; }
-  // départ « toutes les 1:45 » : toujours avec les minutes, sans centièmes
   function mmss(s) {
     s = Math.round(s);
     var m = Math.floor(s / 60), r = s - m * 60;
     return m + ':' + (r < 10 ? '0' : '') + r;
   }
-  // écart lisible : « 8,4 s » ou « 1 min 05 s »
   function ecart(s) {
     if (s < 60) return fr(s, 1) + ' s';
     s = Math.round(s);
@@ -38,9 +28,6 @@
     return fr(n, n % 1 ? 1 : 0) + ' longueur' + (n >= 2 ? 's' : '');
   }
 
-  /* =========================================================
-     1. TOI CONTRE LE RECORD
-     ========================================================= */
   var vs = {
     race: document.getElementById('vs-race'),
     btn: document.getElementById('vs-start'),
@@ -55,7 +42,7 @@
       lane('toi', 'Couloir 4', 'Toi') +
       '<div class="rope" aria-hidden="true"></div>' +
       lane('rec', 'Couloir 5', 'Record');
-    vs.race.setAttribute('aria-hidden', 'true');   // le résultat est donné en texte
+    vs.race.setAttribute('aria-hidden', 'true');
     vs.race.hidden = false;
     lanes = [].slice.call(vs.race.querySelectorAll('.lane')).map(function (el) {
       return {
@@ -131,7 +118,7 @@
     reset();
     var R = D.RECORDS_NL[sexe()][etat.D2];
     var totaux = [etat.T2, R.t];
-    var f = Math.max(totaux[0], totaux[1]) / 8;   // la course dure 8 secondes réelles
+    var f = Math.max(totaux[0], totaux[1]) / 8;
     var t0 = performance.now();
     vs.btn.textContent = '↺ Relancer';
 
@@ -156,9 +143,6 @@
 
   if (vs.btn) vs.btn.addEventListener('click', lancer);
 
-  /* =========================================================
-     2. TON NIVEAU, barème World Aquatics 2026
-     ========================================================= */
   var niv = {
     points: document.getElementById('niv-points'),
     texte: document.getElementById('niv-texte'),
@@ -186,7 +170,6 @@
       'Ton temps de référence sur ' + etat.D1 + ' m vaut ' + pRef.toLocaleString('fr-FR') + ' points' +
       (pRef > p ? ' : l\'estimation est plus faible, les longues distances coûtent plus cher en points.' : '.');
 
-    // échelle : paliers officiels + ta ligne insérée à sa place
     var lignes = PALIERS.map(function (P) {
       return { p: P, t: D.tempsPour(sx, etat.D2, P), moi: false };
     });
@@ -199,16 +182,12 @@
     }).join('');
   }
 
-  /* =========================================================
-     3. SÉANCE GÉNÉRÉE
-     ========================================================= */
   var sea = {
     corps: document.getElementById('seance-corps'),
     resume: document.getElementById('seance-resume'),
     print: document.getElementById('seance-imprimer')
   };
 
-  // série principale selon l'objectif : [répétitions, distance, repos ajouté au temps de nage (s)]
   var SERIES = { 100: [6, 50, 40], 200: [8, 50, 20], 400: [8, 100, 15], 800: [10, 100, 15], 1500: [5, 300, 30] };
 
   function seance() {
@@ -219,7 +198,7 @@
       return;
     }
     var B = etat.B, p100 = etat.T2 / etat.D2 * 100;
-    var souple = function (m) { return m / 100 * p100 * 1.3; };   // nage lente : ~30 % plus lent
+    var souple = function (m) { return m / 100 * p100 * 1.3; };
     var s = SERIES[etat.D2];
     var nage = s[1] / 100 * p100;
     var depart = plafond5(nage + s[2]);
@@ -245,7 +224,6 @@
 
   if (sea.print) sea.print.addEventListener('click', function () { window.print(); });
 
-  /* ========================================================= */
   function toutMettreAJour() {
     reset();
     textesVs();

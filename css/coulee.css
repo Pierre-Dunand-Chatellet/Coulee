@@ -1,8 +1,3 @@
-/* ============================================================
-   COULÉE, feuille commune
-   Identité « immersif nuit » : bleu nuit, cyan des flotteurs, orange
-   réservé aux records. Angles droits, filets fins, chiffres en mono.
-   ============================================================ */
 :root{
   --night:#060E1A;
   --water-1:#0B2B4F;
@@ -22,22 +17,14 @@
   --dur-text:260ms;
   --gutter:clamp(20px,5vw,72px);
   --wrap:1320px;
-  /* hauteur de la barre fixe : imposée (min-height) et non plus devinée, pour que
-     le haut des pages ne passe jamais dessous */
   --bar-h:64px;
   --bar:calc(var(--bar-h) + env(safe-area-inset-top,0px));
-  /* repli en vh : dans une variable, une unité inconnue (svh avant 2022) ne
-     retombe pas sur la déclaration précédente, elle rend height invalide → la
-     scène mesurait 0 et le plongeon ne se jouait jamais */
   --track:400vh;
 
-  /* corde de couloir : les mêmes flotteurs que dans l'animation */
   --floats:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='26'%3E%3Cellipse cx='17' cy='13' rx='15' ry='11' fill='%23EAF2FF'/%3E%3Cellipse cx='51' cy='13' rx='15' ry='11' fill='%2322E0C8'/%3E%3C/svg%3E");
 }
 @supports (height:100svh){ :root{--track:400svh} }
 *{box-sizing:border-box}
-/* L'attribut hidden doit gagner contre tout display posé par une classe :
-   sans ça, .btn{display:inline-flex} affichait le bouton « Lire l'animation » en permanence. */
 [hidden]{display:none !important}
 html{
   background:var(--night);
@@ -76,7 +63,6 @@ a{color:inherit}
 
 .rope{height:13px;background:var(--floats) 0 0/34px 13px repeat-x}
 
-/* ---------- révélations (une seule fois, jamais rejouées) ---------- */
 .js .reveal{
   opacity:0;transform:translateY(12px);
   transition:opacity var(--dur-text) var(--ease-out),transform var(--dur-text) var(--ease-out);
@@ -84,11 +70,6 @@ a{color:inherit}
 }
 .js .is-in .reveal,.js .reveal.is-in{opacity:1;transform:none}
 
-/* ============================================================
-   BARRE DE NAVIGATION
-   Pages intérieures : toujours visible (.is-on dans le HTML).
-   Accueil : apparaît une fois le plongeon joué et le hero quitté.
-   ============================================================ */
 .mini{
   position:fixed;top:0;left:0;right:0;z-index:20;
   display:flex;align-items:center;gap:16px;
@@ -102,7 +83,6 @@ a{color:inherit}
   opacity:0;transform:translateY(-100%);pointer-events:none;
   transition:opacity 200ms var(--ease-out),transform 240ms var(--ease-out);
 }
-/* au clavier, une barre invisible ne doit pas recevoir le focus en aveugle */
 .mini.is-on,.mini:focus-within{opacity:1;transform:none;pointer-events:auto}
 .mini .mark{font-family:var(--f-display);font-size:1.125rem;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
 .mini .mark i{color:var(--cyan);font-style:normal}
@@ -115,17 +95,10 @@ a{color:inherit}
   transition:color 160ms var(--ease-out),border-color 160ms var(--ease-out);
 }
 .mini nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--cyan)}
-/* overflow-x:auto sur le nav coupe aussi ce qui dépasse en hauteur : le contour
-   de focus (décalé de 4 px) était rogné. On le rentre dans le lien. */
 .mini nav a:focus-visible{outline-offset:-2px}
 @media (hover:hover) and (pointer:fine){ .mini nav a:hover{color:var(--ink)} }
 
-/* ============================================================
-   LA SCÈNE (accueil uniquement)
-   ============================================================ */
 .scene{position:relative;height:400vh;height:var(--track)}
-/* Séquence jouée : la piste de scroll disparaît, le hero devient un hero normal
-   et le haut de page est l'image finale. On ne peut plus rejouer le plongeon. */
 .scene.is-done{height:100vh;height:100svh}
 .stage{
   position:sticky;top:0;
@@ -149,18 +122,12 @@ a{color:inherit}
 .cue.is-off{opacity:0}
 
 .hero-copy{position:absolute;inset:0;pointer-events:none}
-/* Tant que le texte n'est pas révélé, ses LIENS sont invisibles : ils ne doivent
-   ni se cliquer au milieu du plongeon, ni recevoir le focus clavier. Seulement
-   les liens : visibility:hidden sur tout le bloc retirait aussi le h1 et le
-   paragraphe de l'arbre d'accessibilité, la page n'avait plus de titre pour un
-   lecteur d'écran. Eux restent en simple opacity:0 (.reveal). */
 .js .hero-copy:not(.is-in) .hero-nav{visibility:hidden}
 .copy-rail{
   position:absolute;top:58%;left:var(--gutter);right:var(--gutter);
   max-width:1180px;
 }
 .title{
-  /* bottom:100% = le bas du titre sur le HAUT du rail, c'est-à-dire sur la ligne d'eau */
   position:absolute;bottom:100%;left:-.04em;margin:0 0 -.03em;
   font-size:clamp(3.25rem,11.5vw,11rem);
   line-height:.78;letter-spacing:-.03em;
@@ -184,9 +151,6 @@ a{color:inherit}
 .hero-data{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
 .hero-data b{color:var(--ink);font-weight:500}
 
-/* ============================================================
-   MISE EN PAGE DES PAGES
-   ============================================================ */
 .page{padding-top:var(--bar)}
 .page-head{padding:clamp(56px,11vh,128px) var(--gutter) clamp(36px,6vh,64px);max-width:var(--wrap);margin-inline:auto}
 .page-head h1{font-size:clamp(3.5rem,13vw,10rem);line-height:.8;letter-spacing:-.03em;margin:20px 0 28px}
@@ -199,7 +163,6 @@ a{color:inherit}
 .section-head h2{font-size:clamp(2rem,5.2vw,4.25rem)}
 .section-head .label:last-child:not(:first-child){margin-left:auto}
 
-/* ---------- boutons ---------- */
 .btn{
   display:inline-flex;align-items:center;gap:10px;
   font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
@@ -214,7 +177,6 @@ a{color:inherit}
   text-transform:inherit;letter-spacing:inherit;
 }
 
-/* ---------- liste de lignes (accueil, index des pages) ---------- */
 .strokes{border-top:1px solid var(--hair)}
 .stroke{
   display:grid;grid-template-columns:auto 1fr auto;align-items:center;
@@ -227,7 +189,6 @@ a{color:inherit}
 .stroke .name{font-family:var(--f-display);font-size:clamp(1.75rem,4.6vw,3.25rem);text-transform:uppercase;line-height:.9;letter-spacing:-.02em;display:block}
 .stroke .desc{color:var(--muted);font-size:.9375rem;max-width:52ch;margin-top:6px;display:block}
 .stroke .v{font-family:var(--f-mono);font-size:clamp(.8125rem,1.6vw,1.0625rem);color:var(--ink);white-space:nowrap;text-align:right}
-/* white-space:normal : hérité de .v, le nowrap faisait déborder la légende sous ~350 px */
 .stroke .v small{display:block;white-space:normal;color:var(--muted);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
 @media (hover:hover) and (pointer:fine){
   .stroke{transition:background-color 160ms var(--ease-out)}
@@ -236,26 +197,21 @@ a{color:inherit}
   a.stroke:hover .name{transform:translateX(8px)}
 }
 
-/* ---------- accueil : chiffres clés ---------- */
 .figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
 .figures > div{background:var(--night);padding:clamp(22px,4vh,36px) clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:12px}
 .figures .big{font-family:var(--f-display);font-size:clamp(2.75rem,5.4vw,4.75rem);line-height:.85;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .figures .big small{font-size:.45em;letter-spacing:0;margin-left:.15em;color:var(--muted)}
 .figures .rec .big{color:var(--orange)}
 .figures .live .big{color:var(--cyan)}
-/* 70 % de la taille normale ; en rem et pas en em : em se rapporterait au parent (16 px) */
 .figures .big.is-long{font-size:clamp(1.75rem,3.8vw,3.3rem)}
 .figures p{font-size:.875rem;color:var(--muted);max-width:30ch}
 
-/* ---------- accueil : anatomie d'un 50 m ---------- */
-/* marge basse fixe : les étiquettes des repères descendent à 34 px sous l'eau */
 .lane50{position:relative;margin:clamp(36px,6vh,56px) 0 56px}
 .lane50-water{
   position:relative;height:clamp(64px,10vh,96px);
   background:linear-gradient(180deg,var(--water-1),var(--water-2));
   border:1px solid var(--hair);
 }
-/* corde : flotteurs normaux, rouges sur les 5 premiers et 5 derniers mètres (10 % de 50 m) */
 .lane50-water::before{
   content:"";position:absolute;left:0;right:0;top:-7px;height:13px;
   background:var(--floats) 0 0/34px 13px repeat-x;
@@ -266,7 +222,6 @@ a{color:inherit}
     linear-gradient(90deg,var(--orange) 0 10%,transparent 10% 90%,var(--orange) 90%);
   -webkit-mask:var(--floats) 0 0/34px 13px repeat-x;mask:var(--floats) 0 0/34px 13px repeat-x;
 }
-/* ligne de fond : s'arrête à 2 m de chaque mur (4 %), barre en T */
 .lane50-bottom{position:absolute;left:4%;right:4%;top:50%;height:4px;margin-top:-2px;background:#04101D}
 .lane50-bottom::before,.lane50-bottom::after{content:"";position:absolute;top:-10px;width:4px;height:24px;background:#04101D}
 .lane50-bottom::before{left:0}
@@ -285,21 +240,18 @@ a{color:inherit}
 .phases h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:.9}
 .phases p{font-size:.9375rem;color:var(--muted)}
 
-/* ---------- accueil : le bassin ---------- */
 .pool{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:center}
 .pool figure{margin:0}
 .pool svg{display:block;width:100%;height:auto}
 .pool figcaption{margin-top:12px}
 .pool .facts{grid-template-columns:1fr 1fr}
 
-/* ---------- deux colonnes de texte ---------- */
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair)}
 .duo > div{padding:clamp(28px,5vh,48px) clamp(20px,3vw,40px) 0 0;display:flex;flex-direction:column;gap:16px}
 .duo > div + div{padding-left:clamp(20px,3vw,40px);padding-right:0;border-left:1px solid var(--hair)}
 .duo h3{font-size:clamp(2rem,4vw,3rem)}
 .duo p{max-width:56ch;color:var(--muted)}
 
-/* ---------- les 4 nages ---------- */
 .nage{
   display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
   gap:clamp(24px,5vw,72px);
@@ -324,7 +276,6 @@ a{color:inherit}
 .rh-track{stroke:var(--hair)}
 .rh-text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
 
-/* ---------- comparateur : la course ---------- */
 .controls{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:end;margin-bottom:28px}
 fieldset{border:0;padding:0;margin:0;min-width:0}
 legend{padding:0;margin-bottom:8px}
@@ -344,7 +295,6 @@ legend{padding:0;margin-bottom:8px}
 .lane-name small{font-family:var(--f-mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .lane-name b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;text-transform:uppercase;margin-top:4px}
 .track{position:relative;height:76px}
-/* ligne de fond du couloir, et mur d'arrivée */
 .track::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#04101D;opacity:.9}
 .track::after{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.45}
 .race-swimmer{position:absolute;left:0;top:50%;width:112px;height:16px;margin-top:-8px;will-change:transform}
@@ -376,9 +326,6 @@ td.rec{color:var(--orange)}
 
 .note{margin-top:20px;font-size:.8125rem;color:var(--muted);max-width:72ch}
 
-/* ---------- champs ---------- */
-/* l'espacement est porté par le conteneur, pas par le champ : un champ isolé
-   (le poids, à côté d'un titre) ne doit pas traîner une marge qui le décale */
 .field{display:flex;flex-direction:column;gap:8px}
 form > * + *{margin-top:20px}
 .field label{font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -388,7 +335,6 @@ form > * + *{margin-top:20px}
   padding:13px 14px;width:100%;
   transition:border-color 160ms var(--ease-out);
 }
-/* 1 px qui change de couleur ne se voit pas : on double le trait au focus */
 .field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan);outline:none}
 .field input[aria-invalid="true"]{border-color:var(--orange)}
 .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
@@ -396,7 +342,6 @@ form > * + *{margin-top:20px}
 .field .hint{font-size:.75rem;color:var(--muted)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
-/* ---------- allure ---------- */
 .pace{display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .out{border:1px solid var(--hair);padding:clamp(22px,4vh,34px);background:linear-gradient(180deg,rgba(11,43,79,.55),rgba(7,26,49,.2))}
 .out .big{font-family:var(--f-mono);font-weight:500;font-size:clamp(2.75rem,8vw,5rem);line-height:1;letter-spacing:-.04em;color:var(--cyan);margin:12px 0 0;display:block}
@@ -412,7 +357,6 @@ form > * + *{margin-top:20px}
 .splits div:last-child .d{color:var(--night);opacity:.7}
 .formula{margin-top:20px;font-family:var(--f-mono);font-size:.6875rem;color:var(--muted);letter-spacing:.04em;line-height:1.7}
 
-/* ---------- autres disciplines ---------- */
 .disc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair)}
 .disc article{padding:clamp(32px,6vh,60px) clamp(20px,3vw,44px) clamp(32px,6vh,60px) 0;border-bottom:1px solid var(--hair);display:flex;flex-direction:column;gap:18px}
 .disc article:nth-child(even){padding-left:clamp(20px,3vw,44px);padding-right:0;border-left:1px solid var(--hair)}
@@ -423,16 +367,12 @@ form > * + *{margin-top:20px}
 .disc p{max-width:56ch}
 .disc .calc{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
 
-/* ---------- utilitaires ---------- */
-/* lu par les lecteurs d'écran, invisible à l'écran */
 .visually-hidden{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* ---------- allure : toi contre le record ---------- */
 .vs-vitesse{margin-top:0;align-self:center}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .vs-texte{margin-top:24px;font-size:clamp(1rem,1.6vw,1.1875rem);max-width:70ch}
 
-/* ---------- allure : ton niveau ---------- */
 .niveau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .niveau .big{display:block;font-family:var(--f-display);font-size:clamp(4.5rem,12vw,8rem);line-height:.8;color:var(--cyan);font-variant-numeric:tabular-nums}
 .niveau .big + p{margin-top:14px;max-width:44ch}
@@ -445,14 +385,12 @@ form > * + *{margin-top:20px}
 .echelle li.moi{background:var(--cyan);color:var(--night);border-bottom-color:var(--cyan)}
 .echelle li.moi .pts,.echelle li.moi .lib{color:var(--night);font-weight:600}
 
-/* ---------- allure : séance ---------- */
 .section-head .btn{margin-left:auto;align-self:center}
 .intro-seance{font-family:var(--f-mono);font-size:.875rem;color:var(--muted)}
 .seance{min-width:560px}
 .seance tbody th{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:1.125rem;white-space:nowrap;vertical-align:baseline}
 .seance tr.fort th,.seance tr.fort td{color:var(--cyan)}
 
-/* ---------- disciplines : frise ---------- */
 .frise-axe{position:relative;height:40px;margin:8px 8px 28px}
 .frise-axe::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:var(--hair)}
 .frise-axe .dot{position:absolute;top:3px;width:11px;height:11px;margin-left:-5.5px;background:var(--cyan);border-radius:50%}
@@ -466,7 +404,6 @@ form > * + *{margin-top:20px}
 .frise p{font-size:.9375rem;color:var(--muted);margin-top:6px}
 .frise strong{color:var(--ink);font-weight:600}
 
-/* ---------- disciplines : quiz ---------- */
 .quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
 .quiz fieldset{background:var(--night);padding:clamp(18px,3vh,28px) clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:4px}
 .quiz legend{float:left;width:100%;margin-bottom:10px;font-family:var(--f-display);text-transform:uppercase;font-size:1.25rem;line-height:1}
@@ -485,7 +422,6 @@ form > * + *{margin-top:20px}
 .quiz-resultat p{max-width:64ch}
 .quiz-resultat a{color:var(--cyan)}
 
-/* ---------- pied de page ---------- */
 footer{
   border-top:1px solid var(--hair);
   padding:40px var(--gutter) calc(48px + env(safe-area-inset-bottom,0px));
@@ -497,9 +433,6 @@ footer a{padding:5px 0}
 footer a:not(.end){color:inherit;text-underline-offset:3px}
 footer a:not(.end):hover{color:var(--cyan)}
 
-/* ============================================================
-   DÉGRADATIONS
-   ============================================================ */
 @media (max-width:860px){
   .nage,.pace{grid-template-columns:minmax(0,1fr)}
   .nage-id{display:flex;align-items:flex-end;gap:18px}
@@ -517,19 +450,13 @@ footer a:not(.end):hover{color:var(--cyan)}
   .pool{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
-  /* Barre sur deux lignes : le nom, puis les 4 liens sur toute la largeur.
-     Sur une ligne, « Disciplines » sortait de l'écran dès 360 px. */
   :root{--track:320vh;--bar-h:92px}
   @supports (height:100svh){ :root{--track:320svh} }
   .mini{flex-wrap:wrap;align-content:center;row-gap:2px}
-  /* 39 caractères en mono 11 px : ~7 px chacun avec .04em d'espacement, soit
-     ~307 px avec les marges internes, pour 328 px disponibles à 360 px de large */
   .mini nav{margin-left:-4px;width:calc(100% + 8px);justify-content:space-between}
   .mini nav a{padding:8px 4px;letter-spacing:.04em}
   .title{font-size:clamp(3rem,15vw,4.5rem)}
   .below{padding-top:20px;gap:14px}
-  /* 2 × 2 au lieu d'une colonne de 4 : la colonne dépassait du bas de l'écran
-     sur les petits téléphones (iPhone SE : 4 liens coupés au dernier) */
   .hero-nav{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
   .hero-nav a{margin-right:0;padding:9px 0;border-bottom:1px solid var(--hair-soft)}
   .hero-data{display:none}
@@ -554,23 +481,16 @@ footer a:not(.end):hover{color:var(--cyan)}
   .mini nav a{font-size:.625rem;letter-spacing:0}
 }
 
-/* Écrans bas (téléphone à l'horizontale, petit téléphone) : le texte sous la
-   ligne d'eau n'a que ~40 % de la hauteur. On garde le menu, on retire le reste. */
 @media (max-height:600px){
   .lede,.hero-data{display:none}
   .below{padding-top:16px}
 }
 
-/* Sans JS : on affiche tout, rien n'est caché par défaut. Le monde et le nageur
-   ne sont placés que par le script : sans lui, ils s'affichaient en vrac (écume,
-   morceau du nageur dans le coin, ligne d'eau décalée du titre). On garde le
-   titre sur fond de nuit. Les passages de l'allure n'existent pas non plus. */
 .no-js .scene{height:100vh;height:100svh}
 .no-js .world,.no-js .swimmer,.no-js .cue{display:none}
 .no-js .mini{opacity:1;transform:none;pointer-events:auto}
 .no-js .splits-head,.no-js .needs-js{display:none}
 
-/* Impression de la séance : elle seule, en noir sur blanc */
 @media print{
   html,body{background:#fff !important;color:#000 !important}
   body *{visibility:hidden}
@@ -582,17 +502,6 @@ footer a:not(.end):hover{color:var(--cyan)}
   .seance{min-width:0}
 }
 
-/* Pas de règle « prefers-reduced-motion » : choix de Pierre (16/09/2026), le site
-   anime pour tout le monde. Chaque page pose la classe force-motion dans son <head>. */
-
-/* ============================================================
-   NETTOYAGE DU 2026-11-14
-   Même Coulée (nuit sous l'eau, cyan, Anton, corde de couloir), sans
-   les tics : texte en Schibsted Grotesk (la police du portfolio), plus de
-   petites capitales mono espacées pour les étiquettes, plus d'apparition
-   au défilement (le plongeon de l'accueil reste, lui, piloté au défilement).
-   Le mono ne sert plus qu'aux temps, aux distances et aux formules.
-   ============================================================ */
 .label,.skip,.cue,.mini nav a,.hero-data,.btn,.stroke .v small,.facts dt,.seg label,
 .lane-name small,.lane-time .place,thead th,.kcal .unit,.field label,.fig span,
 .frise .lieu,.quiz-fin .link-btn,footer{
@@ -606,7 +515,6 @@ footer{font-size:.875rem}
 .cue{font-size:.9375rem}
 .stroke .n,.phases .at{letter-spacing:0}
 .js .reveal{opacity:1;transform:none;transition:none}
-/* barre du haut : fond plein au lieu du verre dépoli */
 .mini{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--night)}
 @media (max-width:640px){ .mini nav a{font-size:.875rem;letter-spacing:0} }
 footer .auteur{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}

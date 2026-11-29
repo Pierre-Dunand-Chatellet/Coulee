@@ -1,8 +1,3 @@
-/* ============================================================
-   COULÉE, quiz « Laquelle pour toi ? »
-   Chaque réponse donne un point à une discipline ; la ou les disciplines en
-   tête l'emportent. Pas de hasard : à réponses égales, résultat identique.
-   ============================================================ */
 (function () {
   'use strict';
 
@@ -36,7 +31,7 @@
   }
 
   form.addEventListener('submit', function (e) {
-    e.preventDefault();   // sinon la page se recharge et les réponses sont perdues
+    e.preventDefault();
 
     var scores = {}, repondu = 0;
     ORDRE.forEach(function (id) { scores[id] = 0; });

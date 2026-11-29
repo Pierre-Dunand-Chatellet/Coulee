@@ -1,7 +1,3 @@
-/* ============================================================
-   COULÉE, comparateur : course des records, tableau, calories
-   Dépend de js/donnees.js (window.COULEE).
-   ============================================================ */
 (function () {
   'use strict';
 
@@ -9,10 +5,10 @@
   if (!D) return;
   var fr = D.fr;
 
-  var ORDRE = ['crawl', 'papillon', 'dos', 'brasse'];   // couloirs 4 à 7
+  var ORDRE = ['crawl', 'papillon', 'dos', 'brasse'];
   var LE = { crawl: 'La nage libre', papillon: 'Le papillon', dos: 'Le dos', brasse: 'La brasse' };
 
-  var NAGEUR = D.NAGEUR_SVG;   // partagée avec la page Allure
+  var NAGEUR = D.NAGEUR_SVG;
 
   var raceEl = document.getElementById('race');
   var statusEl = document.getElementById('race-status');
@@ -26,8 +22,6 @@
         '<div class="lane-time"><span class="chrono">0,00</span><span class="place"></span></div>' +
       '</div>';
   }).join('');
-  // La course est un visuel : le résultat est annoncé en texte dans #race-status
-  // et détaillé dans le tableau.
   raceEl.setAttribute('aria-hidden', 'true');
   raceEl.hidden = false;
 
@@ -49,7 +43,6 @@
   }
   function rang(n) { return n + (n === 1 ? 're' : 'e') + ' place'; }
 
-  // largeurs mesurées une fois par course, pas à chaque frame
   var dist = [];
   function mesurer() {
     dist = lanes.map(function (l) { return Math.max(0, l.track.clientWidth - l.sw.offsetWidth); });
@@ -77,7 +70,6 @@
   function annoncer(rec) {
     var c = classement(rec);
     var premier = rec[c[0]], dernier = rec[c[c.length - 1]];
-    // à vitesse constante : la distance qui reste au dernier quand le premier touche
     statusEl.textContent =
       LE[c[0]] + ' touche le mur en ' + fr(premier.t, 2) + ' s. À cet instant, ' +
       LE[c[c.length - 1]].toLowerCase() + ' a encore ' + fr(50 - 50 * premier.t / dernier.t, 1) +
@@ -100,9 +92,6 @@
   function lancer() {
     reset();
     var rec = D.RECORDS[sexe()];
-    // Pas de saut direct à l'arrivée quand le système demande « animations
-    // réduites » : la course ne part QUE sur un clic explicite, et la sauter
-    // rendait le bouton inutile (chaque « Relancer » réaffichait l'arrivée).
     var c = classement(rec);
     var f = facteur();
     var t0 = performance.now();
@@ -110,8 +99,6 @@
     startBtn.textContent = '↺ Relancer';
 
     function frame(now) {
-      // l'horodatage d'une frame est celui du DÉBUT de la frame : il peut précéder
-      // t0 de quelques ms si le clic a eu lieu dans la même frame → « -0,01 »
       var t = Math.max(0, (now - t0) / 1000 * f);
       var fini = true;
       lanes.forEach(function (l, i) {
@@ -133,7 +120,6 @@
     raf = requestAnimationFrame(frame);
   }
 
-  /* ---------- tableau ---------- */
   var tbody = document.getElementById('race-table');
   var caption = document.getElementById('table-caption');
   function tableau() {
@@ -153,14 +139,13 @@
     }).join('');
   }
 
-  /* ---------- calories ---------- */
   var poidsEl = document.getElementById('poids');
   var kcalEl = document.getElementById('kcal');
   function kcal() {
     var brut = +poidsEl.value;
     var valide = poidsEl.value !== '' && brut >= 30 && brut <= 150;
     poidsEl.setAttribute('aria-invalid', valide ? 'false' : 'true');
-    if (!valide) return;   // on garde le dernier affichage valide plutôt qu'un 0 ou un NaN
+    if (!valide) return;
     var tri = Object.keys(D.MET).sort(function (a, b) { return D.MET[b] - D.MET[a]; });
     kcalEl.innerHTML = tri.map(function (id, i) {
       return '<div' + (i === 0 ? ' class="top"' : '') + '>' +
@@ -180,7 +165,7 @@
   window.addEventListener('resize', function () {
     clearTimeout(resizeId);
     resizeId = setTimeout(function () {
-      if (enCourse) { mesurer(); return; }   // la frame suivante replace tout le monde
+      if (enCourse) { mesurer(); return; }
       mesurer();
       lanes.forEach(function (l, i) { placer(i, l.el.classList.contains('done') ? 1 : 0); });
     }, 120);
