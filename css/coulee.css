@@ -19,11 +19,11 @@
   --wrap:1320px;
   --bar-h:64px;
   --bar:calc(var(--bar-h) + env(safe-area-inset-top,0px));
-  --track:400vh;
+  --track:310vh;
 
   --floats:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='26'%3E%3Cellipse cx='17' cy='13' rx='15' ry='11' fill='%23EAF2FF'/%3E%3Cellipse cx='51' cy='13' rx='15' ry='11' fill='%2322E0C8'/%3E%3C/svg%3E");
 }
-@supports (height:100svh){ :root{--track:400svh} }
+@supports (height:100svh){ :root{--track:310svh} }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 html{
@@ -98,7 +98,7 @@ a{color:inherit}
 .mini nav a:focus-visible{outline-offset:-2px}
 @media (hover:hover) and (pointer:fine){ .mini nav a:hover{color:var(--ink)} }
 
-.scene{position:relative;height:400vh;height:var(--track)}
+.scene{position:relative;height:310vh;height:var(--track)}
 .scene.is-done{height:100vh;height:100svh}
 .stage{
   position:sticky;top:0;
@@ -109,7 +109,7 @@ a{color:inherit}
 }
 .world,.swimmer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .scene.is-settled .world,.scene.is-settled .swimmer{will-change:auto}
-.scene-svg{position:absolute;left:-200px;top:-400px;display:block}
+.scene-svg{position:absolute;left:-800px;top:-400px;display:block}
 .swimmer svg{position:absolute;left:-220px;top:-110px;display:block;overflow:visible}
 
 .cue{
@@ -450,8 +450,8 @@ footer a:not(.end):hover{color:var(--cyan)}
   .pool{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
-  :root{--track:320vh;--bar-h:92px}
-  @supports (height:100svh){ :root{--track:320svh} }
+  :root{--track:254vh;--bar-h:92px}
+  @supports (height:100svh){ :root{--track:254svh} }
   .mini{flex-wrap:wrap;align-content:center;row-gap:2px}
   .mini nav{margin-left:-4px;width:calc(100% + 8px);justify-content:space-between}
   .mini nav a{padding:8px 4px;letter-spacing:.04em}
