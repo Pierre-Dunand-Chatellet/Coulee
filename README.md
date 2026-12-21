@@ -3,7 +3,7 @@
 ![Aperçu du projet](apercu.jpg)
 
 Refonte complète de mon tout premier site, [Lanatation.fr](https://github.com/Pierre-Dunand-Chatellet/Lanatation.fr),
-fait quand j'avais 13 ans. Même sujet, la natation, sept ans de pratique en plus.
+fait en 2024. Même sujet, la natation, deux ans de pratique en plus.
 
 En ligne : https://dunandchatellet.fr/coulee/
 
@@ -25,7 +25,7 @@ Quatre pages ensuite :
 ## Comment c'est fait
 
 HTML, CSS et JavaScript, sans framework ni dépendance : le site se dépose tel quel sur un
-hébergement. Les polices (Anton, Inter, JetBrains Mono) sont servies en local, pas par Google.
+hébergement. Les polices (Anton, Schibsted Grotesk, JetBrains Mono) sont servies en local, pas par Google.
 
 `js/donnees.js` est la seule source des records et des temps de référence ; les pages les
 écrivent aussi en dur pour rester lisibles sans JavaScript, et les valeurs sont réécrites au
